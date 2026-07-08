@@ -122,7 +122,7 @@ for seg in range(n_seg):
             noverlap = max(nperseg - 1, 0)
         f_psd, p_psd = welch(sig, fs=nd8_fs, nperseg=nperseg,
                              noverlap=noverlap)
-        mask = (f_psd >= 0.5) & (f_psd <= 80)
+        mask = (f_psd >= 0.3) & (f_psd <= 35)
         ax.semilogy(f_psd[mask], p_psd[mask], lw=1.2, color=color,
                     label=label, alpha=0.85)
     ax.set_xlabel('Frequency (Hz)', fontsize=11)
@@ -194,7 +194,7 @@ for label, sig, color in [
     if noverlap >= nperseg:
         noverlap = max(nperseg - 1, 0)
     f_psd, p_psd = welch(sig, fs=nd8_fs, nperseg=nperseg, noverlap=noverlap)
-    mask = (f_psd >= 0.5) & (f_psd <= 80)
+    mask = (f_psd >= 0.3) & (f_psd <= 35)
     ax.semilogy(f_psd[mask], p_psd[mask], lw=1.2, color=color,
                 label=label, alpha=0.85)
 ax.set_xlabel('Frequency (Hz)', fontsize=12)

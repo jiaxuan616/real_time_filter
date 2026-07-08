@@ -1,5 +1,5 @@
 """
-filter.py — IIR filter: 2nd-order notch (50Hz, Q=30) + 4th-order Butterworth bandpass (0.5~80Hz)
+filter.py — IIR filter: 2nd-order notch (50Hz, Q=30) + 4th-order Butterworth bandpass (0.3~35Hz)
 (Aligned with 伪迹 pipeline — causal lfilter, same filter design)
 
 Reads segmented EDFs from data/, applies IIR filters per segment (much faster than
@@ -80,11 +80,11 @@ def main():
     ch_names = first_raw.ch_names
 
     b_n, a_n = iirnotch(50, Q=30, fs=sfreq)
-    b_hp, a_hp = butter(2, 0.5 / (sfreq / 2), btype='high')
-    b_lp, a_lp = butter(2, 80 / (sfreq / 2), btype='low')
+    b_hp, a_hp = butter(2, 0.3 / (sfreq / 2), btype='high')
+    b_lp, a_lp = butter(2, 35 / (sfreq / 2), btype='low')
 
     print(f'  notch: iirnotch Q=30 @ {sfreq} Hz  |  '
-          f'bandpass: HP 0.5 + LP 80 Hz  |  channels: {len(ch_names)}')
+          f'bandpass: HP 0.3 + LP 35 Hz  |  channels: {len(ch_names)}')
 
     # -------------------------------------------------------------------
     # Process each segment

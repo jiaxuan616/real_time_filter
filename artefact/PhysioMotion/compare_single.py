@@ -142,7 +142,7 @@ for artifact in sorted(artifacts):
             n_overlap = n_fft // 4
         if n_overlap >= n_fft:
             n_overlap = max(n_fft - 1, 0)
-        psd = raw.compute_psd(method='welch', fmin=0.5, fmax=80,
+        psd = raw.compute_psd(method='welch', fmin=0.3, fmax=35,
                                picks=[CH_IDX], n_fft=n_fft,
                                n_overlap=n_overlap, verbose='ERROR')
         axes[i].semilogy(psd.freqs, psd.get_data()[0], lw=0.7,

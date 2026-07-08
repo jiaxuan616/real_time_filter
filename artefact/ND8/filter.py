@@ -1,5 +1,5 @@
 """
-filter.py — IIR filter: 2nd-order notch (50Hz, Q=30) + 4th-order Butterworth bandpass (0.5~80Hz)
+filter.py — IIR filter: 2nd-order notch (50Hz, Q=30) + 4th-order Butterworth bandpass (0.3~35Hz)
 
 Reads annotated FIF from segmentation step, applies IIR filters (causal lfilter),
 splits filtered EDFs into data_filtered/ inside the session folder.
@@ -64,14 +64,14 @@ print(f'  channels: {ch_names}  |  EEG picks: {picks}  |  annotations: {N}')
 # 50Hz notch — 2nd-order IIR, Q=30
 b_n, a_n = iirnotch(50, Q=30, fs=SFREQ)
 
-# 0.5Hz highpass — 2nd-order Butterworth
-b_hp, a_hp = butter(2, 0.5 / (SFREQ / 2), btype='high')
+# 0.3Hz highpass — 2nd-order Butterworth
+b_hp, a_hp = butter(2, 0.3 / (SFREQ / 2), btype='high')
 
-# 80Hz lowpass — 2nd-order Butterworth
-b_lp, a_lp = butter(2, 80 / (SFREQ / 2), btype='low')
+# 35Hz lowpass — 2nd-order Butterworth
+b_lp, a_lp = butter(2, 35 / (SFREQ / 2), btype='low')
 
 print(f'  notch:     iirnotch Q=30, order=2')
-print(f'  bandpass:  butter highpass(0.5Hz) + lowpass(80Hz), order=4 total')
+print(f'  bandpass:  butter highpass(0.3Hz) + lowpass(35Hz), order=4 total')
 
 # Apply to each EEG channel (forward-only, causal)
 for ch_idx in picks:

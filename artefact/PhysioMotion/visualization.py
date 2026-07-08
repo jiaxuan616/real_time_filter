@@ -134,7 +134,7 @@ for label, seg in segments.items():
         n_overlap = n_fft // 4
     if n_overlap >= n_fft:
         n_overlap = max(n_fft - 1, 0)
-    psd = r.compute_psd(method='welch', fmin=0.5, fmax=80, picks=plot_chs,
+    psd = r.compute_psd(method='welch', fmin=0.3, fmax=35, picks=plot_chs,
                          n_fft=n_fft, n_overlap=n_overlap, verbose='ERROR')
     fig2 = psd.plot(spatial_colors=False, average=False, show=False)
     # Recolor per channel
@@ -189,13 +189,13 @@ for idx, (label, seg) in enumerate(segments.items()):
         n_overlap = n_fft // 4
     if n_overlap >= n_fft:
         n_overlap = max(n_fft - 1, 0)
-    p = r.compute_psd(method='welch', fmin=0.5, fmax=80, picks=[ch0],
+    p = r.compute_psd(method='welch', fmin=0.3, fmax=35, picks=[ch0],
                        n_fft=n_fft, n_overlap=n_overlap, verbose='ERROR')
     ax.semilogy(p.freqs, p.get_data()[0], lw=1.2, color=colors[idx],
                 label=label, alpha=0.85)
 ax.set_xlabel('Frequency (Hz)', fontsize=12)
 ax.set_ylabel(f'Power (V^2/Hz) [{ch0_name}]', fontsize=12)
-ax.set_title(f'{TARGET} — {ch0_name} All Artifacts PSD (0.5~80Hz)',
+ax.set_title(f'{TARGET} — {ch0_name} All Artifacts PSD (0.3~35Hz)',
              fontsize=14, fontweight='bold')
 ax.legend(loc='upper right', fontsize=7, ncol=2)
 ax.grid(True, alpha=0.3)

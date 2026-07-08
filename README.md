@@ -9,7 +9,7 @@ real_time_filter/
 ├── artefact/                     # EEG artifact processing pipelines
 │   ├── ND8/                      # ND8 custom 8-channel device
 │   │   ├── segmentation.py       # BDF → annotation pairing → raw EDF split
-│   │   ├── filter.py             # IIR notch (50Hz) + bandpass (0.5–80Hz)
+│   │   ├── filter.py             # IIR notch (50Hz) + bandpass (0.3–35Hz)
 │   │   ├── visualization.py      # Time-domain + PSD plots per artifact
 │   │   └── recording1/           # Session data (auto-detected)
 │   │
@@ -42,7 +42,7 @@ segmentation.py           filter.py              visualization.py
   ↓                        ↓                      ↓
 BDF load          →    IIR filter:          Time-domain plots
 Label pairing     →    Notch 50Hz (Q=30)    PSD (Welch)
-Annotations       →    BP 0.5–80Hz          Comparison overlays
+Annotations       →    BP 0.3–35Hz          Comparison overlays
 Split raw EDFs    →    Split filtered EDFs  Per-artifact figures
 ```
 
@@ -130,16 +130,19 @@ python compute_mse.py
 
 ## Filter Design
 
-Both ND8 and PhysioMotion pipelines use the same IIR filter cascade:
+All pipelines use the same IIR filter cascade:
 
 | Stage | Type | Parameters |
 |-------|------|------------|
-| Highpass | Butterworth 2nd-order | fc = 0.5 Hz |
-| Lowpass | Butterworth 2nd-order | fc = 80 Hz |
+| Highpass | Butterworth 2nd-order | fc = 0.3 Hz |
+| Lowpass | Butterworth (2nd or 3rd-order) | fc = 35 Hz |
 | Notch | IIR notch (Q=30) | 50 Hz |
 
+- **Artefact pipelines (ND8 & PhysioMotion):** 2nd-order LP
+- **Cross-device comparison (compare):** 3rd-order LP on Curry8
 - All filters use **causal `lfilter`** (forward-only, for real-time feasibility)
-- Sampling rate: 250 Hz
+- Sampling rate: 250 Hz (ND8) / 256 Hz (Curry8)
+- IIR_filter C# project analyzes HP 0.3 Hz stability for real-time single-precision direct-form IIR
 
 ## Key Design Decisions
 
